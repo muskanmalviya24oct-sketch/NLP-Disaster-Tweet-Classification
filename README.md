@@ -55,3 +55,35 @@ notebook environment's `sklearn.__version__` and install that version.
 The prediction is a model estimate, not a verified emergency alert. The local
 Flask development server is for testing; deployment needs a production WSGI
 server and a hosting platform.
+# NLP Disaster Tweet Classification
+
+## Project Overview
+This project uses Natural Language Processing and Machine Learning to classify tweets as disaster-related or non-disaster-related.
+
+## Technologies Used
+- Python
+- Pandas and NumPy
+- NLTK
+- Scikit-learn
+- Flask
+- Gunicorn
+- HTML and CSS
+
+## Model
+The trained machine learning model processes tweet text and predicts whether a tweet indicates a disaster.
+
+## Web Application
+The Flask application provides a user-friendly interface where users can enter tweets and receive predictions.
+
+## Live Deployment
+Application hosted on Render:
+
+https://nlp-disaster-tweet-classification.onrender.com/
+
+## Repository Contents
+- `app.py` – Flask application
+- `models/` – Trained model
+- `templates/` – HTML interface
+- `static/` – CSS styling
+- `requirements.txt` – Project dependencies
+- `NLP_Disaster_Tweet_Classification_Presentation.pptx` – Project presentation
