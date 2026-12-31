@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Tweet Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+    <section class="hero">
+        <div class="eyebrow">NLP · MACHINE LEARNING</div>
+        <h1>Disaster Tweet Classifier</h1>
+        <p class="subtitle">Enter a tweet to estimate whether it is related to a real disaster.</p>
+    </section>
+
+    <section class="card">
+        <form method="POST" action="{{ url_for('index') }}">
+            <label for="tweet">Tweet text</label>
+            <textarea id="tweet" name="tweet" rows="6" maxlength="5000"
+                placeholder="Paste or type a tweet here..." required>{{ tweet }}</textarea>
+            <div class="form-footer">
+                <span>Use the original tweet wording where possible.</span>
+                <div class="button-group">
+                    <button class="button-secondary" type="button" onclick="window.location.href='{{ url_for('clear_input') }}'">Clear</button>
+                    <button type="submit">Analyze tweet</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    {% if prediction %}
+    <section class="result-card" aria-live="polite">
+        {% if prediction.error %}
+            <div class="result-label error">Unable to classify</div>
+            <p>{{ prediction.error }}</p>
+        {% else %}
+            <div class="result-label">Prediction</div>
+            <h2 class="{% if prediction.result == 'Disaster-related' %}disaster{% else %}safe{% endif %}">{{ prediction.result }}</h2>
+            <div class="details">
+                <div><span class="detail-name">Disaster probability score</span><strong>{{ prediction.disaster_probability }}%</strong></div>
+                <div><span class="detail-name">Decision threshold</span><strong>{{ (prediction.threshold * 100)|round(0)|int }}%</strong></div>
+            </div>
+            <p class="note">This is a machine-learning prediction, not a verified emergency alert. Check reliable sources before taking action.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    {% if history %}
+    <section class="history-card">
+        <div class="history-heading">
+            <div>
+                <div class="result-label">Recent activity</div>
+                <h2>Prediction history</h2>
+            </div>
+            <form method="POST" action="{{ url_for('clear_history') }}">
+                <button class="button-secondary small-button" type="submit">Clear history</button>
+            </form>
+        </div>
+        <div class="history-list">
+            {% for item in history %}
+            <article class="history-item">
+                <p>{{ item.tweet }}</p>
+                <div class="history-meta">
+                    <span class="{% if item.result == 'Disaster-related' %}disaster{% else %}safe{% endif %}">{{ item.result }}</span>
+                    <span>{{ item.probability }}% probability</span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="note">The five most recent predictions are kept in this browser session and are cleared when you clear history or close the session.</p>
+    </section>
+    {% endif %}
+
+    <footer>Built with Flask and the trained Logistic Regression pipeline.</footer>
+</main>
+</body>
+</html>
